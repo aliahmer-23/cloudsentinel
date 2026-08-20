@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CloudSentinel Security Assessment</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    margin: 0;
+    background: #eef2f7;
+    color: #1f2937;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+header,
+section {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow:
+        0 2px 10px rgba(0,0,0,.06);
+}
+
+header {
+    background: #111827;
+    color: white;
+}
+
+.subtitle {
+    color: #cbd5e1;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(150px, 1fr)
+        );
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.card {
+    border: 1px solid #d1d5db;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+header .card {
+    background: #1f2937;
+    border: 0;
+}
+
+.card strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 6px;
+}
+
+.card span {
+    display: block;
+    margin-top: 4px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+th,
+td {
+    border-bottom:
+        1px solid #e5e7eb;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f8fafc;
+}
+
+.small {
+    color: #64748b;
+}
+
+code {
+    background: #f3f4f6;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>
+CloudSentinel Security Assessment
+</h1>
+
+<p class="subtitle">
+Zero-Cost AWS Security Posture Scanner
+v2.0.0
+</p>
+
+<p>
+<strong>Scan ID:</strong>
+2d68ab3e-d404-4666-a224-a275a79ebf7d
+<br>
+<strong>Source:</strong>
+aws_environment.json
+<br>
+<strong>Architecture:</strong>
+Modular Security Control Engine
+<br>
+<strong>Risk Model:</strong>
+Contextual Exposure-Weighted
+</p>
+
+<div class="cards">
+
+<div class="card">
+Initial Risk
+<strong>
+100/100
+</strong>
+<span>
+CRITICAL
+</span>
+</div>
+
+<div class="card">
+Initial Raw Risk
+<strong>
+154.5
+</strong>
+</div>
+
+<div class="card">
+Initial Findings
+<strong>
+20
+</strong>
+</div>
+
+<div class="card">
+High
+<strong>
+8
+</strong>
+</div>
+
+<div class="card">
+Medium
+<strong>
+9
+</strong>
+</div>
+
+<div class="card">
+Low
+<strong>
+3
+</strong>
+</div>
+
+<div class="card">
+Residual Risk
+<strong>
+0/100
+</strong>
+<span>
+PASS
+</span>
+</div>
+
+<div class="card">
+Remaining Findings
+<strong>
+0
+</strong>
+</div>
+
+</div>
+
+</header>
+
+
+<section>
+
+<h2>Initial Security Findings</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Service</th>
+<th>Resource</th>
+<th>Exposure</th>
+<th>Finding</th>
+<th>Observation</th>
+<th>Evidence</th>
+<th>Compliance</th>
+<th>Recommendation</th>
+</tr>
+
+</thead>
+
+<tbody>
+<tr><td>CS-IAM-001</td><td><strong>HIGH</strong></td><td>IAM</td><td>root-account</td><td>CROSS_ACCOUNT</td><td>Root account access key detected</td><td>The root account has an active access key.</td><td>{&quot;root_access_keys&quot;: true}</td><td>CIS AWS Foundations - Root account protection<br>NIST CSF - Identity Management</td><td>Remove root access keys and use controlled IAM roles.</td></tr><tr><td>CS-IAM-002</td><td><strong>HIGH</strong></td><td>IAM</td><td>root-account</td><td>INTERNAL</td><td>Root MFA disabled</td><td>The root account is not protected by MFA.</td><td>{&quot;root_mfa_enabled&quot;: false}</td><td>CIS AWS Foundations - Root MFA<br>NIST CSF - Authentication</td><td>Enable MFA for the root account.</td></tr><tr><td>CS-IAM-003</td><td><strong>MEDIUM</strong></td><td>IAM</td><td>iam-users</td><td>INTERNAL</td><td>IAM users without MFA</td><td>2 IAM users do not use MFA.</td><td>{&quot;users_without_mfa&quot;: 2}</td><td>CIS AWS Foundations - MFA<br>NIST CSF - Authentication</td><td>Require MFA for interactive IAM users.</td></tr><tr><td>CS-IAM-004</td><td><strong>MEDIUM</strong></td><td>IAM</td><td>iam-access-keys</td><td>INTERNAL</td><td>Unused access keys detected</td><td>2 unused access keys were detected.</td><td>{&quot;unused_access_keys&quot;: 2}</td><td>CIS AWS Foundations - Access key management<br>NIST CSF - Identity Management</td><td>Disable and remove unused access keys.</td></tr><tr><td>CS-IAM-005</td><td><strong>MEDIUM</strong></td><td>IAM</td><td>iam-users</td><td>INTERNAL</td><td>Excessive permanent administrators</td><td>2 permanent administrative users exist.</td><td>{&quot;administrative_users&quot;: 2}</td><td>CIS AWS Foundations - Least privilege<br>NIST CSF - Access Control</td><td>Reduce permanent administrators and use roles.</td></tr><tr><td>CS-IAM-006</td><td><strong>MEDIUM</strong></td><td>IAM</td><td>account-password-policy</td><td>INTERNAL</td><td>Weak password minimum length</td><td>Minimum password length is 10.</td><td>{&quot;minimum_length&quot;: 10}</td><td>CIS AWS Foundations - Password policy<br>NIST CSF - Authentication</td><td>Require passwords of at least 12 characters.</td></tr><tr><td>CS-IAM-007</td><td><strong>LOW</strong></td><td>IAM</td><td>account-password-policy</td><td>INTERNAL</td><td>Password policy lacks symbol requirement</td><td>The password policy does not require symbols.</td><td>{&quot;require_symbols&quot;: false}</td><td>CIS AWS Foundations - Password policy<br>NIST CSF - Authentication</td><td>Require appropriate password complexity.</td></tr><tr><td>CS-S3-001</td><td><strong>HIGH</strong></td><td>S3</td><td>company-data</td><td>PUBLIC</td><td>S3 public access protection disabled</td><td>Bucket &#x27;company-data&#x27; does not block public access.</td><td>{&quot;public_access_block&quot;: false}</td><td>CIS AWS Foundations - S3 public access<br>NIST CSF - Data Security</td><td>Enable S3 Block Public Access.</td></tr><tr><td>CS-S3-002</td><td><strong>MEDIUM</strong></td><td>S3</td><td>company-data</td><td>INTERNAL</td><td>S3 encryption disabled</td><td>Bucket &#x27;company-data&#x27; is not encrypted.</td><td>{&quot;encryption&quot;: false}</td><td>CIS AWS Foundations - S3 encryption<br>NIST CSF - Data Security</td><td>Enable server-side encryption.</td></tr><tr><td>CS-S3-003</td><td><strong>LOW</strong></td><td>S3</td><td>company-data</td><td>INTERNAL</td><td>S3 versioning disabled</td><td>Bucket &#x27;company-data&#x27; does not use versioning.</td><td>{&quot;versioning&quot;: false}</td><td>AWS Security Best Practices - S3 versioning<br>NIST CSF - Data Resilience</td><td>Enable S3 versioning.</td></tr><tr><td>CS-NET-001</td><td><strong>HIGH</strong></td><td>EC2 Security Groups</td><td>sg-web</td><td>INTERNET</td><td>SSH exposed to the internet</td><td>TCP/22 accepts traffic from 0.0.0.0/0.</td><td>{&quot;port&quot;: 22, &quot;source&quot;: &quot;0.0.0.0/0&quot;}</td><td>CIS AWS Foundations - Restricted SSH<br>NIST CSF - Network Security</td><td>Restrict SSH to approved networks.</td></tr><tr><td>CS-NET-003</td><td><strong>LOW</strong></td><td>EC2 Security Groups</td><td>sg-web</td><td>INTERNET</td><td>Unencrypted HTTP exposed</td><td>TCP/80 is publicly reachable.</td><td>{&quot;port&quot;: 80, &quot;source&quot;: &quot;0.0.0.0/0&quot;}</td><td>AWS Security Best Practices - Encrypted transport<br>NIST CSF - Data Security</td><td>Prefer HTTPS and redirect HTTP traffic.</td></tr><tr><td>CS-NET-002</td><td><strong>HIGH</strong></td><td>EC2 Security Groups</td><td>sg-admin</td><td>INTERNET</td><td>RDP exposed to the internet</td><td>TCP/3389 accepts traffic from 0.0.0.0/0.</td><td>{&quot;port&quot;: 3389, &quot;source&quot;: &quot;0.0.0.0/0&quot;}</td><td>CIS AWS Foundations - Restricted RDP<br>NIST CSF - Network Security</td><td>Restrict RDP to approved networks.</td></tr><tr><td>CS-RDS-001</td><td><strong>HIGH</strong></td><td>RDS</td><td>rds-production</td><td>INTERNET</td><td>RDS instance publicly accessible</td><td>The database is configured for public accessibility.</td><td>{&quot;publicly_accessible&quot;: true}</td><td>AWS Security Best Practices - RDS public access<br>NIST CSF - Network Security</td><td>Disable public accessibility and use private networking.</td></tr><tr><td>CS-RDS-002</td><td><strong>MEDIUM</strong></td><td>RDS</td><td>rds-production</td><td>INTERNAL</td><td>RDS storage encryption disabled</td><td>Database storage encryption is disabled.</td><td>{&quot;storage_encrypted&quot;: false}</td><td>AWS Security Best Practices - RDS encryption<br>NIST CSF - Data Security</td><td>Enable encrypted database storage.</td></tr><tr><td>CS-RDS-003</td><td><strong>MEDIUM</strong></td><td>RDS</td><td>rds-production</td><td>INTERNAL</td><td>RDS automated backups disabled</td><td>Automated database backup retention is disabled.</td><td>{&quot;backup_retention_days&quot;: 0}</td><td>AWS Security Best Practices - Database backups<br>NIST CSF - Recovery</td><td>Configure an appropriate backup retention period.</td></tr><tr><td>CS-EBS-001</td><td><strong>MEDIUM</strong></td><td>EBS</td><td>vol-production-data</td><td>INTERNAL</td><td>EBS volume encryption disabled</td><td>The EBS volume is not encrypted.</td><td>{&quot;encrypted&quot;: false}</td><td>AWS Security Best Practices - EBS encryption<br>NIST CSF - Data Security</td><td>Use encrypted EBS volumes.</td></tr><tr><td>CS-LOG-001</td><td><strong>HIGH</strong></td><td>CloudTrail</td><td>account</td><td>INTERNAL</td><td>CloudTrail disabled</td><td>CloudTrail logging is disabled.</td><td>{&quot;cloudtrail_enabled&quot;: false}</td><td>CIS AWS Foundations - CloudTrail<br>NIST CSF - Security Monitoring</td><td>Enable CloudTrail.</td></tr><tr><td>CS-LOG-003</td><td><strong>MEDIUM</strong></td><td>VPC</td><td>account</td><td>INTERNAL</td><td>VPC Flow Logs disabled</td><td>VPC Flow Logs are disabled.</td><td>{&quot;vpc_flow_logs_enabled&quot;: false}</td><td>AWS Security Best Practices - VPC Flow Logs<br>NIST CSF - Continuous Monitoring</td><td>Enable VPC Flow Logs for relevant VPCs.</td></tr><tr><td>CS-DET-001</td><td><strong>HIGH</strong></td><td>GuardDuty</td><td>account</td><td>INTERNAL</td><td>GuardDuty disabled</td><td>GuardDuty threat detection is disabled.</td><td>{&quot;guardduty_enabled&quot;: false}</td><td>AWS Security Best Practices - GuardDuty<br>NIST CSF - Threat Detection</td><td>Enable GuardDuty in relevant regions.</td></tr>
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<h2>Remediation Simulation</h2>
+
+<div class="cards">
+
+<div class="card">
+Initial Risk
+<strong>
+100/100
+</strong>
+<span>
+CRITICAL
+</span>
+</div>
+
+<div class="card">
+Initial Raw Risk
+<strong>
+154.5
+</strong>
+</div>
+
+<div class="card">
+Residual Risk
+<strong>
+0/100
+</strong>
+<span>
+PASS
+</span>
+</div>
+
+<div class="card">
+Initial Findings
+<strong>
+20
+</strong>
+</div>
+
+<div class="card">
+Simulated Fixes
+<strong>
+20
+</strong>
+</div>
+
+<div class="card">
+Remaining Findings
+<strong>
+0
+</strong>
+</div>
+
+</div>
+
+<p>
+CloudSentinel identified
+<strong>
+20
+</strong>
+security findings and calculated an
+exposure-weighted raw risk score of
+<strong>
+154.5
+</strong>.
+The displayed risk score is capped at 100.
+After
+<strong>
+20
+</strong>
+simulated remediation actions, the environment
+was reassessed at
+<strong>
+0/100
+PASS
+</strong>.
+</p>
+
+<h3>Simulated Remediation Actions</h3>
+
+<ul>
+<li>CS-IAM-001</li><li>CS-IAM-002</li><li>CS-IAM-003</li><li>CS-IAM-004</li><li>CS-IAM-005</li><li>CS-IAM-006</li><li>CS-IAM-007</li><li>CS-S3-001:company-data</li><li>CS-S3-002:company-data</li><li>CS-S3-003:company-data</li><li>CS-NET-001:sg-web</li><li>CS-NET-003:sg-web</li><li>CS-NET-002:sg-admin</li><li>CS-RDS-001:rds-production</li><li>CS-RDS-002:rds-production</li><li>CS-RDS-003:rds-production</li><li>CS-EBS-001:vol-production-data</li><li>CS-LOG-001</li><li>CS-LOG-003</li><li>CS-DET-001</li>
+</ul>
+
+</section>
+
+
+
+<section>
+
+<h2>Risk Methodology</h2>
+
+<p>
+CloudSentinel v2 uses severity weights combined
+with contextual exposure multipliers.
+</p>
+
+<p>
+<strong>Severity weights:</strong>
+CRITICAL 25,
+HIGH 10,
+MEDIUM 5,
+LOW 2,
+INFO 0.
+</p>
+
+<p>
+<strong>Exposure multipliers:</strong>
+INTERNET/PUBLIC 1.50,
+CROSS_ACCOUNT 1.25,
+INTERNAL 1.00,
+PRIVATE 0.85.
+</p>
+
+<p>
+The raw contextual score remains available for
+analysis while the displayed risk score is capped
+at 100.
+</p>
+
+</section>
+
+
+<section>
+
+<h2>Compliance Mapping</h2>
+
+<p>
+Findings include mappings to applicable CIS AWS
+Foundations, AWS Security Best Practices, and
+NIST Cybersecurity Framework control areas.
+</p>
+
+</section>
+
+
+<section>
+
+<h2>Assessment Scope</h2>
+
+<p>
+This assessment was generated entirely from local
+mock AWS configuration data.
+</p>
+
+<p>
+No AWS account, AWS credentials, AWS API calls,
+real cloud resources, or cloud charges were used.
+</p>
+
+<p class="small">
+CloudSentinel remediation is a simulation and does
+not modify real AWS infrastructure.
+</p>
+
+</section>
+
+</div>
+
+</body>
+
+</html>

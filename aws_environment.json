@@ -1,0 +1,82 @@
+{
+  "account": {
+    "root_access_keys": true,
+    "root_mfa_enabled": false
+  },
+  "iam": {
+    "users": 6,
+    "users_without_mfa": 2,
+    "unused_access_keys": 2,
+    "administrative_users": 2,
+    "password_policy": {
+      "minimum_length": 10,
+      "require_symbols": false
+    }
+  },
+  "s3": [
+    {
+      "name": "company-data",
+      "public_access_block": false,
+      "encryption": false,
+      "versioning": false
+    },
+    {
+      "name": "audit-logs",
+      "public_access_block": true,
+      "encryption": true,
+      "versioning": true
+    }
+  ],
+  "security_groups": [
+    {
+      "id": "sg-web",
+      "name": "web-server",
+      "rules": [
+        {
+          "protocol": "tcp",
+          "port": 22,
+          "source": "0.0.0.0/0"
+        },
+        {
+          "protocol": "tcp",
+          "port": 80,
+          "source": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "id": "sg-admin",
+      "name": "admin-server",
+      "rules": [
+        {
+          "protocol": "tcp",
+          "port": 3389,
+          "source": "0.0.0.0/0"
+        }
+      ]
+    }
+  ],
+  "logging": {
+    "cloudtrail_enabled": false,
+    "cloudtrail_multi_region": false,
+    "vpc_flow_logs_enabled": false
+  },
+  "rds": [
+    {
+      "id": "rds-production",
+      "engine": "postgres",
+      "publicly_accessible": true,
+      "storage_encrypted": false,
+      "backup_retention_days": 0
+    }
+  ],
+  "ebs": [
+    {
+      "id": "vol-production-data",
+      "encrypted": false
+    }
+  ],
+  "detection": {
+    "guardduty_enabled": false
+  }
+}

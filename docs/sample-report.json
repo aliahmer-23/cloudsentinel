@@ -1,0 +1,490 @@
+{
+  "schema_version": "2.0",
+  "tool": "CloudSentinel",
+  "version": "2.0.0",
+  "scan_id": "2d68ab3e-d404-4666-a224-a275a79ebf7d",
+  "mode": "LOCAL_MOCK_AWS",
+  "source": "aws_environment.json",
+  "started_at": "2026-08-20T20:52:34.431798+00:00",
+  "completed_at": "2026-08-20T20:52:34.432208+00:00",
+  "cloud_access": {
+    "aws_account_required": false,
+    "aws_credentials_required": false,
+    "aws_api_access": false,
+    "cloud_resources_accessed": false,
+    "cloud_charges_generated": false
+  },
+  "engine": {
+    "architecture": "MODULAR",
+    "risk_model": "CONTEXTUAL_EXPOSURE_WEIGHTED",
+    "control_modules": [
+      "IAM",
+      "S3",
+      "EC2_SECURITY_GROUPS",
+      "RDS",
+      "EBS",
+      "MONITORING"
+    ]
+  },
+  "summary": {
+    "risk_score": 0,
+    "raw_score": 0.0,
+    "overall": "PASS",
+    "total": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "findings": [],
+  "before_summary": {
+    "risk_score": 100,
+    "raw_score": 154.5,
+    "overall": "CRITICAL",
+    "total": 20,
+    "critical": 0,
+    "high": 8,
+    "medium": 9,
+    "low": 3,
+    "info": 0
+  },
+  "before_findings": [
+    {
+      "id": "CS-IAM-001",
+      "title": "Root account access key detected",
+      "severity": "HIGH",
+      "category": "Identity & Access Management",
+      "service": "IAM",
+      "resource": "root-account",
+      "observation": "The root account has an active access key.",
+      "impact": "Compromise could provide unrestricted cloud access.",
+      "recommendation": "Remove root access keys and use controlled IAM roles.",
+      "evidence": {
+        "root_access_keys": true
+      },
+      "compliance": [
+        "CIS AWS Foundations - Root account protection",
+        "NIST CSF - Identity Management"
+      ],
+      "exposure": "CROSS_ACCOUNT",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-IAM-002",
+      "title": "Root MFA disabled",
+      "severity": "HIGH",
+      "category": "Authentication",
+      "service": "IAM",
+      "resource": "root-account",
+      "observation": "The root account is not protected by MFA.",
+      "impact": "Credential compromise could result in privileged access.",
+      "recommendation": "Enable MFA for the root account.",
+      "evidence": {
+        "root_mfa_enabled": false
+      },
+      "compliance": [
+        "CIS AWS Foundations - Root MFA",
+        "NIST CSF - Authentication"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-IAM-003",
+      "title": "IAM users without MFA",
+      "severity": "MEDIUM",
+      "category": "Authentication",
+      "service": "IAM",
+      "resource": "iam-users",
+      "observation": "2 IAM users do not use MFA.",
+      "impact": "Password compromise may allow unauthorized access.",
+      "recommendation": "Require MFA for interactive IAM users.",
+      "evidence": {
+        "users_without_mfa": 2
+      },
+      "compliance": [
+        "CIS AWS Foundations - MFA",
+        "NIST CSF - Authentication"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-IAM-004",
+      "title": "Unused access keys detected",
+      "severity": "MEDIUM",
+      "category": "Credential Management",
+      "service": "IAM",
+      "resource": "iam-access-keys",
+      "observation": "2 unused access keys were detected.",
+      "impact": "Dormant credentials increase the attack surface.",
+      "recommendation": "Disable and remove unused access keys.",
+      "evidence": {
+        "unused_access_keys": 2
+      },
+      "compliance": [
+        "CIS AWS Foundations - Access key management",
+        "NIST CSF - Identity Management"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-IAM-005",
+      "title": "Excessive permanent administrators",
+      "severity": "MEDIUM",
+      "category": "Least Privilege",
+      "service": "IAM",
+      "resource": "iam-users",
+      "observation": "2 permanent administrative users exist.",
+      "impact": "Excessive privileges increase compromise impact.",
+      "recommendation": "Reduce permanent administrators and use roles.",
+      "evidence": {
+        "administrative_users": 2
+      },
+      "compliance": [
+        "CIS AWS Foundations - Least privilege",
+        "NIST CSF - Access Control"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-IAM-006",
+      "title": "Weak password minimum length",
+      "severity": "MEDIUM",
+      "category": "Authentication",
+      "service": "IAM",
+      "resource": "account-password-policy",
+      "observation": "Minimum password length is 10.",
+      "impact": "Short passwords are more susceptible to guessing.",
+      "recommendation": "Require passwords of at least 12 characters.",
+      "evidence": {
+        "minimum_length": 10
+      },
+      "compliance": [
+        "CIS AWS Foundations - Password policy",
+        "NIST CSF - Authentication"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-IAM-007",
+      "title": "Password policy lacks symbol requirement",
+      "severity": "LOW",
+      "category": "Authentication",
+      "service": "IAM",
+      "resource": "account-password-policy",
+      "observation": "The password policy does not require symbols.",
+      "impact": "Reduced complexity can weaken password resistance.",
+      "recommendation": "Require appropriate password complexity.",
+      "evidence": {
+        "require_symbols": false
+      },
+      "compliance": [
+        "CIS AWS Foundations - Password policy",
+        "NIST CSF - Authentication"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-S3-001",
+      "title": "S3 public access protection disabled",
+      "severity": "HIGH",
+      "category": "Data Protection",
+      "service": "S3",
+      "resource": "company-data",
+      "observation": "Bucket 'company-data' does not block public access.",
+      "impact": "Stored data could be unintentionally exposed.",
+      "recommendation": "Enable S3 Block Public Access.",
+      "evidence": {
+        "public_access_block": false
+      },
+      "compliance": [
+        "CIS AWS Foundations - S3 public access",
+        "NIST CSF - Data Security"
+      ],
+      "exposure": "PUBLIC",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-S3-002",
+      "title": "S3 encryption disabled",
+      "severity": "MEDIUM",
+      "category": "Data Protection",
+      "service": "S3",
+      "resource": "company-data",
+      "observation": "Bucket 'company-data' is not encrypted.",
+      "impact": "Stored data may lack expected protection at rest.",
+      "recommendation": "Enable server-side encryption.",
+      "evidence": {
+        "encryption": false
+      },
+      "compliance": [
+        "CIS AWS Foundations - S3 encryption",
+        "NIST CSF - Data Security"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-S3-003",
+      "title": "S3 versioning disabled",
+      "severity": "LOW",
+      "category": "Resilience",
+      "service": "S3",
+      "resource": "company-data",
+      "observation": "Bucket 'company-data' does not use versioning.",
+      "impact": "Recovery from deletion or modification may be harder.",
+      "recommendation": "Enable S3 versioning.",
+      "evidence": {
+        "versioning": false
+      },
+      "compliance": [
+        "AWS Security Best Practices - S3 versioning",
+        "NIST CSF - Data Resilience"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-NET-001",
+      "title": "SSH exposed to the internet",
+      "severity": "HIGH",
+      "category": "Network Security",
+      "service": "EC2 Security Groups",
+      "resource": "sg-web",
+      "observation": "TCP/22 accepts traffic from 0.0.0.0/0.",
+      "impact": "Administrative access is publicly exposed.",
+      "recommendation": "Restrict SSH to approved networks.",
+      "evidence": {
+        "port": 22,
+        "source": "0.0.0.0/0"
+      },
+      "compliance": [
+        "CIS AWS Foundations - Restricted SSH",
+        "NIST CSF - Network Security"
+      ],
+      "exposure": "INTERNET",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-NET-003",
+      "title": "Unencrypted HTTP exposed",
+      "severity": "LOW",
+      "category": "Network Security",
+      "service": "EC2 Security Groups",
+      "resource": "sg-web",
+      "observation": "TCP/80 is publicly reachable.",
+      "impact": "Application traffic may be transmitted unencrypted.",
+      "recommendation": "Prefer HTTPS and redirect HTTP traffic.",
+      "evidence": {
+        "port": 80,
+        "source": "0.0.0.0/0"
+      },
+      "compliance": [
+        "AWS Security Best Practices - Encrypted transport",
+        "NIST CSF - Data Security"
+      ],
+      "exposure": "INTERNET",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-NET-002",
+      "title": "RDP exposed to the internet",
+      "severity": "HIGH",
+      "category": "Network Security",
+      "service": "EC2 Security Groups",
+      "resource": "sg-admin",
+      "observation": "TCP/3389 accepts traffic from 0.0.0.0/0.",
+      "impact": "Remote administration is publicly exposed.",
+      "recommendation": "Restrict RDP to approved networks.",
+      "evidence": {
+        "port": 3389,
+        "source": "0.0.0.0/0"
+      },
+      "compliance": [
+        "CIS AWS Foundations - Restricted RDP",
+        "NIST CSF - Network Security"
+      ],
+      "exposure": "INTERNET",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-RDS-001",
+      "title": "RDS instance publicly accessible",
+      "severity": "HIGH",
+      "category": "Database Security",
+      "service": "RDS",
+      "resource": "rds-production",
+      "observation": "The database is configured for public accessibility.",
+      "impact": "Database services may be exposed to internet threats.",
+      "recommendation": "Disable public accessibility and use private networking.",
+      "evidence": {
+        "publicly_accessible": true
+      },
+      "compliance": [
+        "AWS Security Best Practices - RDS public access",
+        "NIST CSF - Network Security"
+      ],
+      "exposure": "INTERNET",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-RDS-002",
+      "title": "RDS storage encryption disabled",
+      "severity": "MEDIUM",
+      "category": "Data Protection",
+      "service": "RDS",
+      "resource": "rds-production",
+      "observation": "Database storage encryption is disabled.",
+      "impact": "Database data may lack expected protection at rest.",
+      "recommendation": "Enable encrypted database storage.",
+      "evidence": {
+        "storage_encrypted": false
+      },
+      "compliance": [
+        "AWS Security Best Practices - RDS encryption",
+        "NIST CSF - Data Security"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-RDS-003",
+      "title": "RDS automated backups disabled",
+      "severity": "MEDIUM",
+      "category": "Resilience",
+      "service": "RDS",
+      "resource": "rds-production",
+      "observation": "Automated database backup retention is disabled.",
+      "impact": "Recovery options may be limited after data loss.",
+      "recommendation": "Configure an appropriate backup retention period.",
+      "evidence": {
+        "backup_retention_days": 0
+      },
+      "compliance": [
+        "AWS Security Best Practices - Database backups",
+        "NIST CSF - Recovery"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-EBS-001",
+      "title": "EBS volume encryption disabled",
+      "severity": "MEDIUM",
+      "category": "Data Protection",
+      "service": "EBS",
+      "resource": "vol-production-data",
+      "observation": "The EBS volume is not encrypted.",
+      "impact": "Stored data may lack expected encryption at rest.",
+      "recommendation": "Use encrypted EBS volumes.",
+      "evidence": {
+        "encrypted": false
+      },
+      "compliance": [
+        "AWS Security Best Practices - EBS encryption",
+        "NIST CSF - Data Security"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-LOG-001",
+      "title": "CloudTrail disabled",
+      "severity": "HIGH",
+      "category": "Logging & Monitoring",
+      "service": "CloudTrail",
+      "resource": "account",
+      "observation": "CloudTrail logging is disabled.",
+      "impact": "Security activity may be difficult to investigate.",
+      "recommendation": "Enable CloudTrail.",
+      "evidence": {
+        "cloudtrail_enabled": false
+      },
+      "compliance": [
+        "CIS AWS Foundations - CloudTrail",
+        "NIST CSF - Security Monitoring"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-LOG-003",
+      "title": "VPC Flow Logs disabled",
+      "severity": "MEDIUM",
+      "category": "Logging & Monitoring",
+      "service": "VPC",
+      "resource": "account",
+      "observation": "VPC Flow Logs are disabled.",
+      "impact": "Network activity has reduced visibility.",
+      "recommendation": "Enable VPC Flow Logs for relevant VPCs.",
+      "evidence": {
+        "vpc_flow_logs_enabled": false
+      },
+      "compliance": [
+        "AWS Security Best Practices - VPC Flow Logs",
+        "NIST CSF - Continuous Monitoring"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    },
+    {
+      "id": "CS-DET-001",
+      "title": "GuardDuty disabled",
+      "severity": "HIGH",
+      "category": "Threat Detection",
+      "service": "GuardDuty",
+      "resource": "account",
+      "observation": "GuardDuty threat detection is disabled.",
+      "impact": "Suspicious cloud activity may go undetected.",
+      "recommendation": "Enable GuardDuty in relevant regions.",
+      "evidence": {
+        "guardduty_enabled": false
+      },
+      "compliance": [
+        "AWS Security Best Practices - GuardDuty",
+        "NIST CSF - Threat Detection"
+      ],
+      "exposure": "INTERNAL",
+      "status": "OPEN"
+    }
+  ],
+  "remediation": {
+    "simulated": true,
+    "fixed_findings": [
+      "CS-IAM-001",
+      "CS-IAM-002",
+      "CS-IAM-003",
+      "CS-IAM-004",
+      "CS-IAM-005",
+      "CS-IAM-006",
+      "CS-IAM-007",
+      "CS-S3-001:company-data",
+      "CS-S3-002:company-data",
+      "CS-S3-003:company-data",
+      "CS-NET-001:sg-web",
+      "CS-NET-003:sg-web",
+      "CS-NET-002:sg-admin",
+      "CS-RDS-001:rds-production",
+      "CS-RDS-002:rds-production",
+      "CS-RDS-003:rds-production",
+      "CS-EBS-001:vol-production-data",
+      "CS-LOG-001",
+      "CS-LOG-003",
+      "CS-DET-001"
+    ],
+    "total_fixed": 20,
+    "before_risk_score": 100,
+    "before_raw_score": 154.5,
+    "after_risk_score": 0,
+    "after_raw_score": 0.0,
+    "risk_reduction": 100,
+    "before_findings": 20,
+    "after_findings": 0
+  }
+}

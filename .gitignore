@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS
+.DS_Store
+
+# Generated assessment reports
+reports/
+
+# Local backups
+backups/
+cloudsentinel_v1_backup.py
+*_backup.py
+
+# Secrets / environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE
+.vscode/
+.idea/
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
